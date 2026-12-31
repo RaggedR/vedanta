@@ -137,3 +137,44 @@ ranks agree on all entities ⟺ truth values agree on all formulas. Cor 4
 The `⟸` of Cor 4 is a **constructive** structural extraction
 (`exists_disagree_entity`) — a differing conjunction has a differing conjunct —
 so no classical `not_forall` is needed.
+
+---
+
+## Phase 4 — §5.5–5.7 Cognition (`Vedanta/Epistemic/Cognition.lean`)
+
+Bundle: `CognitionModel` = `OntoModel` + mode-dependent possibility sets
+`poss : Bool → 𝒮 → Onto → Prop` + Axioms 5, 6.
+
+- **F4.1 Possible ontology `ω = (f, d)`** (Def 16) is `Onto` (bounded `f`,
+  relation `d`). `Ω` is the type `Onto n 𝒳`. Possible ontologies need **not**
+  satisfy the §4 axioms (the whole point — misunderstanding is representable).
+- **F4.2 Extended language `ℒ_{ρ,D}`** (Def 17) is `Formula 𝒳` with two atom
+  kinds, `eatom i x` (`Eᵢ(x)`) and `datom x y` (`D(x,y)`). Distinct from Phase 3's
+  `Form` (= `ℒ_ρ`, rank atoms only); the inclusion `ℒ_ρ ⊆ ℒ_{ρ,D}` is the paper's
+  Def 17 remark, left as an informal embedding (not needed downstream).
+- **F4.3 `Prop`-valued semantics for `ℒ_{ρ,D}`.** A possible ontology's `d` is an
+  *arbitrary* relation, so `valu ω : Formula → Prop` is `Prop`-valued (`¬`=`¬`,
+  `∧`=`∧`), unlike Phase 3's `Bool` `eval`. "`v_ω(φ) = 1`" reads "`valu ω φ`
+  holds". This is the natural choice and makes `K` (a `∀`) compose directly.
+- **F4.4 Possibility sets as predicates** (F1.2 again): `𝒫_ℓ(s) = poss ℓ s`,
+  nonemptiness a witness field. Mode `ℓ : Bool` (`false` = conceptual acceptance,
+  `true` = direct realization).
+- **F4.5 `K` as box modality** (Def 21): `K(φ;ℓ) = ∀ ω, poss ℓ s ω → valu ω φ`.
+  Actual truth `v(φ) = v_{ω_*}(φ)` is `valu actualOnto φ`, `actualOnto = (ρ, D)`.
+- **F4.6 Theorem 6 scoped out (necessity half).** Factivity-characterisation's
+  hard direction needs the characteristic formula `χ_ω` (a conjunction over *all*
+  atoms) hence `[Fintype 𝒳]`. The **sufficiency** half (`factive_of_mem`:
+  `ω_* ∈ 𝒫_ℓ(s) ⟹ factive`) is kept — the half Prop 7 / §6 use. Also **Prop 7's
+  second half** (conceptual acceptance not necessarily factive) is a concrete
+  counterexample (believed-snake-is-really-rope); the witness `CognitionModel` is
+  not built (out of scope), noted in-file.
+- **F4.7 `⊨ φ→ψ`** is the semantic entailment `∀ ω, valu ω φ → valu ω ψ` — i.e.
+  the implication formula is valid (true in every possible ontology, Def 23).
+
+**Results rendered.** Prop 6 (`prop6`): under certainty, `K(Eᵢ(x);0) ⟺ i ≤ k`.
+Prop 7 (`factive_realization`): direct realization is factive. Prop 8
+(`incl` / `consistent` / `preservation` / `distrib_conj`): the four cognition
+laws, each a one-liner from the `∀`-definition of `K`. `ρ̂` (Phase 3) and `𝒫`
+(Phase 4) are alternative representations of belief; Prop 6 is the bridge, stated
+here in `𝒫`-terms (certainty = all possible ontologies agree) so no `ρ̂`/`𝒫`
+compatibility axiom is needed.
