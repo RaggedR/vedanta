@@ -219,3 +219,66 @@ function `alpha` (`α`). The limiting qualifications `L` and **Axioms 7–9** ar
 Every theorem's hypotheses are in exact correspondence with the paper's axioms in
 force (plan §4): the kernel confirms Theorems 7–9 follow from Axioms 1–9 and
 nothing more.
+
+---
+
+## Phase 6 — §7 Māyā & Liberation (`Vedanta/Maya/Liberation.lean`)
+
+Carrier: `MayaModel` = `SelfModel` (§6) + a finiteness enumeration + the §5
+possibility layer re-stated over *extended* ontologies. The non-duality axioms
+(Ax7–9) are **theorem parameters** (F5.1 spirit), carried only by `eq114_actual`.
+
+- **F6.1 Finiteness as an explicit enumeration.** §7.1.1 assumes `𝒳` finite "so
+  that statements about all entities are finite conjunctions". Bare Lean core has
+  no `Fintype`/`Finset`, so finiteness is the pair `elems : List 𝒳` +
+  `complete : ∀ x, x ∈ elems`. The big conjunction `⋀_{y∈𝒳}` is a fold over
+  `elems`; completeness is what turns `∀ y ∈ elems` back into `∀ y` in every
+  unfolding lemma (`evalu_Jf`, `evalu_Ubf`). This is the faithful bare-core
+  rendering of the paper's finiteness assumption — the assumption is *named and
+  load-bearing*, not smuggled in via a library `Fintype` instance.
+- **F6.2 Extended ontology `ω = (f, d, h)`** (Eq 108) is `EOnto`, extending §5's
+  `Onto` with a possible true-Self function `h : 𝒳 → 𝒳`. The actual extended
+  ontology `ω_* = (ρ, D, α)` (Eq 109) is `MayaModel.eActual`.
+- **F6.3 Extended language `ℒ_{ρ,D,α}`** (Eq 107) is `EFormula`, extending §5's
+  `Formula` with the atom `salf a x` (`α(a) = x`, Eq 110). Two-valued `Prop`
+  semantics `evalu` (F4.3). `J(x)`, `Uᵦ`, `Uₐ,ᵦ` (Eqs 106/112/113) are built as
+  genuine formulas of this language — not shortcut as semantic predicates —
+  because §9 (the jewel) is *about* expressibility, so the syntactic layer is
+  load-bearing for the whole §7–§9 arc, not decoration. `⋀_{x≠b}` (Eq 112) uses
+  `[DecidableEq 𝒳]` to drop the `x = b` conjunct (core `if`, driven by `split`,
+  never the deprecated `if_pos`/`if_neg` — zero-warning).
+- **F6.4 `MayaModel` is minimal — the load-bearing observation.** Tracing the
+  proofs shows Prop 10, Thm 10, Thm 11 and Prop 11's necessity never use the
+  upādhi axioms: they turn on the *syntactic shape* of `Uₐ,ᵦ` (it pins `b` as the
+  unique independent entity and the Self to `b`), on `a ≠ b` (empirical rank
+  `< n = ρ(b)`), and on the epistemic axioms (inclusion Eq 76, consistency
+  Prop 8(2), nonemptiness). So the model carries no non-duality fields; Ax7–9 are
+  parameters of `eq114_actual` alone — the one result asserting `Uₐ,ᵦ` is *true in
+  reality* (Eq 114), which is exactly where Thm 7/8 (uniqueness of Brahman,
+  Ātman = Brahman) are needed. The two `K`-facts §7 uses (inclusion, consistency)
+  are re-proved here in three lines each over `EOnto`/`EFormula`, since §5's are
+  stated over the un-extended `Onto`/`Formula`; a deliberate, tiny duplication
+  mirroring the paper's own "we now extend ω to a triple".
+- **F6.5 Scope cut — witness-model results.** Prop 11's *non*-sufficiency
+  (Eq 129, "conceptual acceptance ⇏ liberation"), §7.5 (Prop 12 + Cor 10: Māyā is
+  epistemic, not ontological), and Examples 18–19 each require a concrete witness
+  `MayaModel` with explicit possibility sets `𝒫_ℓ(s) = {ω_*, ω'}` — i.e. equality
+  of the arbitrary function-type components `f`/`d`/`h` of an `EOnto`. Same
+  counterexample-construction cost scoped out for Prop 7 (§5) and Example 16 (§6).
+  The *positive* line is formalised in full, and Prop 11's **necessity** half
+  (`lib_imp_accept`, Eq 128) is proved. The witnesses are a bounded, self-contained
+  addition if wanted.
+
+**The results, as rendered** (verified signatures, all `sorry`-free; axioms =
+the standard classical trio, matching §6):
+- `maya_iff_concealment` — **Theorem 10**: `Emp a → ρ(b)=n → (Maya s a b ↔ MC s a b)`.
+  Māyā is *exactly* concealment — the single proposition `Uₐ,ᵦ` not directly
+  realised. (Depends on `propext` only: a pure disjunction-collapse.)
+- `maya_iff_exists` — **Corollary 9**: Māyā ↔ some `ω ∈ 𝒫_1(s)` falsifies `Uₐ,ᵦ`.
+- `lib_iff_realization` — **Theorem 11**: `Lib s a b ↔ NR s a b`. Liberation is
+  direct realisation of `Uₐ,ᵦ` — *realising* an identity that already holds, not
+  becoming Brahman.
+- `lib_imp_accept` — **Proposition 11** (necessity, Eq 128): liberation requires
+  conceptual acceptance `K(Uₐ,ᵦ;0)`.
+- `eq114_actual` — **Eq 114**: in reality `Uₐ,ᵦ` is true for every empirical
+  individual (the only §7 result using Ax7–9, via Thm 7/8).

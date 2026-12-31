@@ -132,15 +132,17 @@ Confidence = my planning-read estimate that the phase goes through cleanly.
 | 3 | §5.1–5.4 | `EpistemicModel` (Def 9, `ρ̂`); error `δ` / ignorance; Prop 5; object **Language** (`Form`, `eval`, `v`/`v̂_s`); **Thm 5** (ontological ⟺ logical correctness) + Cor 4. Thm 4 (magnitude sum) out of scope. | 75% | ☑ 2027-01-01 |
 | 4 | §5.5–5.7 | Possible ontologies (`Onto`) + extended lang `ℒ_{ρ,D}`; `CognitionModel` (𝒫_ℓ, Axioms 5–6); **K** (box modality); Prop 6; Prop 7 (realization factive); **Prop 8** (incl/consistency/preservation/distribution); Thm 6 sufficiency. Thm 6 necessity (χ_ω, Fintype) out of scope. | 70% | ☑ 2027-01-01 |
 | 5 | §6 | `SelfModel` (Def 24–25); limiting qualifications + Axioms 7–9; indiscernible_unique (Eq 93); **uniqueness of Brahman (Thm 7)**; **Ātman = Brahman (Thm 8)**; Cor 5–8; **non-duality nec&suff (Thm 9)** incl. the Eq-105 construction. Example 16 (motivation) noted, not built. | 80% | ☑ 2027-01-01 — **SUMMIT REACHED** |
-| 6 | §7 | Projection/concealment; superimposition; **Māyā (Thm 10)** & **liberation (Thm 11)**; conceptual acceptance necessary-not-sufficient (Prop 11); Māyā eliminable w/o changing actual ontology (Prop 12). | 70% | ☐ |
+| 6 | §7 | Projection/concealment; superimposition; **Māyā (Thm 10)** & **liberation (Thm 11)**; conceptual acceptance necessary-not-sufficient (Prop 11); Māyā eliminable w/o changing actual ontology (Prop 12). | 70% | ☑ 2027-01-01 — positive line + Eq 114; Prop 11 non-suff / §7.5 Prop 12 witness-models scoped (F6.5) |
 | 7 | §8 | Epistemic revision & sublation; preservation of established knowledge (Thm 12); **stability of liberation under truthful revisions (Thm 13)**; attainability nec&suff (Thm 14); **min revisions = min set cover (Thm 15)**. | 65% | ☐ |
 | 8 | §9 | Expressiveness of the ontological language; **inexpressibility of Ātman=Brahman (Thm 16)** — the capstone; epistemic indistinguishability (Thm 17); ontological knowledge insufficient (Thm 18 / Cor 14); attainability via distinguishability (Thm 19); independence-as-bridge (Cor 17). | 60% | ☐ |
 
 Dependency order is strict: 0→1→2→3→4→5→6→7→8. §5 (epistemic layer) must land
 before §6–9, which all lean on cognition / possible ontologies.
 
-**Current scope stops at Phase 5 (§6, Ātman = Brahman).** Phases 6–8 (§7–§9) are
-deferred (decision §9.4) and shown here only so the chain can resume if asked.
+**Scope reopened (Robin, 2027-01-01): the target is now the §9 jewel.** The chain
+stopped at Phase 5 (§6) by decision §9.4, then reopened to push through §7–§9 to
+the formal *neti-neti* (Thm 16). Phase 6 (§7) is landed; Phases 7–8 (§8–§9) are
+the remaining climb.
 
 ---
 

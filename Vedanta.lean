@@ -3,6 +3,7 @@ import Vedanta.Ontology.Dependence
 import Vedanta.Epistemic.Language
 import Vedanta.Epistemic.Cognition
 import Vedanta.NonDuality.Identity
+import Vedanta.Maya.Liberation
 
 /-!
 # Vedānta-in-Lean — root module
@@ -15,9 +16,10 @@ This file is the library root. As each phase lands, its section module is added
 to the import list above, so `lake build` of `Vedanta` compiles the whole
 development.
 
-Scope (decided Phase 0): §3–§6, i.e. through **Ātman = Brahman**. See
-`implementation-plan.md` for the phase table and the handover contract, and
-`FAITHFULNESS.md` for the running log of paper↔Lean modeling choices.
+Scope: originally §3–§6 (through **Ātman = Brahman**, the summit); the chain was
+reopened (Robin, 2027-01-01) to push on toward the paper's jewel — the formal
+*neti-neti* of §9. See `implementation-plan.md` for the phase table and handover
+contract, and `FAITHFULNESS.md` for the running log of paper↔Lean modeling choices.
 
 Build status by phase:
   Phase 0  scaffold            ✓
@@ -26,7 +28,10 @@ Build status by phase:
   Phase 3  §5.1–5.4 Language   ✓  Vedanta.Epistemic.Language
   Phase 4  §5.5–5.7 Cognition  ✓  Vedanta.Epistemic.Cognition
   Phase 5  §6 Identity         ✓  Vedanta.NonDuality.Identity   ← SUMMIT (Ātman = Brahman)
+  Phase 6  §7 Māyā/Liberation  ✓  Vedanta.Maya.Liberation
+  Phase 7  §8 Revision         ☐  (next)
+  Phase 8  §9 Inexpressibility ☐  (the jewel)
 
-Scope (§3–§6) complete: `lake build` green, zero warnings, sorry-free, across all
-five section modules. §7–§9 are deferred (see implementation-plan.md §9.4).
+`lake build` green, zero warnings, sorry-free, Mathlib-free, across all six landed
+section modules. §8–§9 in progress toward the inexpressibility capstone.
 -/
