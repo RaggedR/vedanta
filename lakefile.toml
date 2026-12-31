@@ -1,0 +1,18 @@
+name = "vedanta"
+version = "0.1.0"
+keywords = ["logic", "epistemic-logic", "advaita-vedanta", "philomatics", "formalization"]
+defaultTargets = ["Vedanta"]
+
+# SELF-CONTAINED / MATHLIB-FREE (decision, Phase 0 — see implementation-plan.md §9).
+# The paper's mathematics is elementary (finite sets, relations, rank functions,
+# propositional logic). The build scope is §3–§6 (Phases 1–5), which is viable on
+# Lean core alone; the phases that would have wanted Mathlib (§8 set-cover, §9
+# inexpressibility) are out of scope. So there is NO registry dependency: every
+# finite-set / order fact we need is either in Lean core or proved in-tree.
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Vedanta"
