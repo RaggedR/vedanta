@@ -28,3 +28,39 @@ knowingly departs, flagged **DEPARTURE**).
   *Correction to self:* the scope is Phases 0–5, i.e. §3, §4, §5.1–5.7, §6. §7
   (Māyā) is Phase 6 and is **out** of the current scope. If the §6 summit lands
   well and Robin wants to continue, §7–§9 resume from the plan's phase table.
+
+---
+
+## Phase 1 — §3 Hierarchical Ontology (`Vedanta/Ontology/Ranks.lean`)
+
+- **F1.1 `ℛ_n = {0,…,n}` as bounded `Nat`.** Def 1's hierarchy is represented as
+  `Nat` with a carried `≤ n` bound (`RankFun.rank_le`), rather than `Fin (n+1)`.
+  Reality-set families (`NestedFam`) are indexed over all `Nat` with a
+  boundedness field (`bdd : mem i x → i ≤ n`) encoding `𝒳ᵢ = ∅` for `i > n`, so
+  the paper's finite sequence `𝒳₀,…,𝒳_n` is the restriction to `{0,…,n}`.
+  Canonically isomorphic to `Fin (n+1)`; bounded-`Nat` chosen because every §3
+  argument (`≥`, the Eq 13 `max`, transitivity) is cleanest on `Nat` in Lean
+  core. *No semantic divergence.*
+- **F1.2 Sets as predicates.** A reality set `𝒳ᵢ ⊆ 𝒳` (Def 4) is its membership
+  predicate `𝒳 → Prop`; `⊆` and `=` are pointwise implication / `Iff`. The paper
+  uses sets only extensionally. *No loss.*
+- **F1.3 `Eᵢ` / Prop 1 stated for all `i : Nat`.** The paper restricts the
+  existence predicate (Def 3) and monotonicity (Prop 1) to `i ∈ {1,…,n}`; we state
+  them for all `i`. For `i = 0` the content is the trivial `E₀ ≡ True`. This is a
+  harmless *widening* of a true statement — not a smuggled or weakened hypothesis.
+  The convention `𝒳₀ = 𝒳` then falls out as a theorem (`mem_realitySet_zero`),
+  *forced* rather than imposed.
+- **F1.4 Backward map is `noncomputable`.** Eq 13's `ρ(x) = max{i | x ∈ 𝒳ᵢ}` is
+  realised by `maxIdx`, a downward search; over an *abstract* (not-decidable)
+  membership predicate it needs classical decidability. Theorem 1 is a
+  metatheorem, so noncomputability is costless.
+- **F1.5 Bare-core substitutions.** Lean core without Mathlib has neither the `ℕ`
+  notation (→ use `Nat`) nor a classical `DecidablePred`/`Classical.decPred` (→
+  `maxIdx` is made classical internally via `open Classical` + the core primitive
+  `Classical.propDecidable`). Finite `max` is hand-rolled (`maxIdx`) with no
+  `Finset`/`Fintype`. These are toolchain facts, not modeling choices.
+
+**Theorem 1 as rendered.** "One-to-one correspondence" (paper) is a bespoke
+`Corr` bundle (`fwd`/`bwd` + both round-trips) — the Mathlib-free stand-in for
+`≃`. Both round-trips factor through the single bi-implication `le_maxIdx_iff`
+(the paper's Eq 14), which is therefore the honest mathematical core of §3.
