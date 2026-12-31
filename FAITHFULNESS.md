@@ -99,3 +99,41 @@ remark after Cor 1. No `[Fintype 𝒳]` anywhere.
 **Scope note.** Example 9 is formalised as `exampleModel9 : OntoModel 3 Ent9`
 with all four axioms discharged by `decide`; the non-uniqueness payoff (two
 distinct ultimate entities) and `J` of both are checked. This motivates §6.
+
+---
+
+## Phase 3 — §5.1–5.4 Epistemic layer (`Vedanta/Epistemic/Language.lean`)
+
+Bundle: `EpistemicModel` = `OntoModel` (via `extends`) + state space `𝒮` +
+attributed rank `ρ̂ : 𝒮 → 𝒳 → Nat` (bounded).
+
+- **F3.1 The object language is `inductive Form 𝒳`** (atoms `Eᵢ(x)` = `atom i x`,
+  closed under `neg`/`conj`). This is exactly Def 13's "smallest set closed under
+  `¬, ∧`" — the free `{¬,∧}`-algebra / initial algebra on the atoms. `∨, →, ↔`
+  are *derived*, matching the paper. Atom index `i : Nat` (all of it; cf. F1.3).
+  **This is the one design choice flagged in plan §7; kept minimal, since scope
+  stops at §6.**
+- **F3.2 Truth values in `Bool`**, not `{0,1} ⊆ ℤ`. `𝕀[ρ(x) ≥ i] = decide (i ≤ r x)`,
+  `¬ = !`, `∧ = &&`. Faithful two-valued type.
+- **F3.3 One `eval`, two inputs.** `v = eval ρ` (Def 14), `v̂_s = eval ρ̂(s)`
+  (Def 15). "Actual vs attributed truth" is one semantics applied to two rank
+  functions — not two separate semantic definitions.
+- **F3.4 Theorem 5 `⟹` via structural induction.** `eval_congr` inducts on the
+  formula, exactly as the paper. (`funext` would also close it, since the
+  hypothesis makes the two rank functions literally equal; the structural
+  induction is kept as the faithful rendering and is reusable.)
+- **F3.5 Theorem 4 not formalised (scope).** §5.2's error-*magnitude* result
+  `|δ| = Σᵢ 𝕀[…]` needs a hand-rolled finite sum and is a
+  metaphysical-interpretation statement unused downstream (scope stops at §6).
+  **Prop 5** (the three sign characterisations, `err_pos/neg/zero_iff`) *is*
+  formalised — `err_zero_iff` (Eq 41) is the atom-level content Theorem 5 reuses.
+- **F3.6 `δ` (Def 10) is `Int`.** The error `ρ̂ − ρ` can be negative; `omega`
+  discharges all the `Int`/`Nat`-cast arithmetic. Ignorance `I(s)` (Def 11) is
+  stated as `∃ x, ρ̂(s,x) ≠ ρ(x)` and shown equivalent to `∃ x, δ(s,x) ≠ 0`.
+
+**Theorem 5 / Corollary 4 as rendered.** Thm 5 (`rank_agree_iff_truth_agree`):
+ranks agree on all entities ⟺ truth values agree on all formulas. Cor 4
+(`ignorant_iff_formula`): ignorance ⟺ some formula's attributed truth differs.
+The `⟸` of Cor 4 is a **constructive** structural extraction
+(`exists_disagree_entity`) — a differing conjunction has a differing conjunct —
+so no classical `not_forall` is needed.
