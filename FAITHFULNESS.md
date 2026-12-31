@@ -64,3 +64,38 @@ knowingly departs, flagged **DEPARTURE**).
 `Corr` bundle (`fwd`/`bwd` + both round-trips) — the Mathlib-free stand-in for
 `≃`. Both round-trips factor through the single bi-implication `le_maxIdx_iff`
 (the paper's Eq 14), which is therefore the honest mathematical core of §3.
+
+---
+
+## Phase 2 — §4 Ontological Dependence (`Vedanta/Ontology/Dependence.lean`)
+
+Bundle: `OntoModel` = a `RankFun` (via `extends`) + dependence `D` + Axioms 1–4
+as fields. Every §4 theorem is a statement about this bundle.
+
+- **F2.1 `D` as a two-place predicate.** Def 5's `D ⊆ 𝒳 × 𝒳` is
+  `D : 𝒳 → 𝒳 → Prop` (extensional relation; cf. F1.2). No loss.
+- **F2.2 `n ≥ 1` is a theorem, not an axiom.** The paper's Def 1 assumes `n ≥ 1`;
+  we drop it. Axiom 1 (`ax_pos`, `∃ x, 0 < ρ(x)`) with `ρ(x) ≤ n` already gives
+  `n ≥ 1` — proved as `OntoModel.pos_dim`. *Finding:* the stated axiom set is
+  one assumption leaner than the prose. (Used in Thm 3's `⟸` direction, where
+  `E_n(x) ⟹ E₁(x)` needs `n ≥ 1`.)
+- **F2.3 Thm 2 via a measure, not an explicit chain.** The paper builds a `Chain`
+  (Def 6), bounds its length (Prop 4: `k ≤ n − ρ(x₀)`), and rules out infinite
+  chains (Cor 1) to prove Thm 2. We instead prove one climbing lemma
+  (`OntoModel.climb`) by induction on the fuel `k = n − ρ(x)`, which *is* Prop 4's
+  bound read as the induction measure. **Def 6 / Prop 4 / Cor 1 are therefore not
+  separately formalised** — the content is fully present inside `climb`, and both
+  Thm 2 (`exists_top`) and Cor 2 (`exists_top_ground`) are derived from it. A
+  faithful alternative proof, logged as a deliberate depth-reduction.
+- **F2.4 Non-emptiness as existence.** `𝒳_n ≠ ∅` (Thm 2), `𝒳_J ≠ ∅` (Cor 3) are
+  rendered `∃ b, …` — the extensional reading. `𝒳_J = 𝒳_n` (Eq 30) is exactly
+  `J_iff_top`.
+
+**Finiteness (risk register §7, resolved).** `𝒳` is **not** required finite. The
+key results need only finiteness of the *rank hierarchy* (`ρ(x) ≤ n`), which the
+`RankFun` bound already provides. `𝒳` may be infinite — matching the paper's own
+remark after Cor 1. No `[Fintype 𝒳]` anywhere.
+
+**Scope note.** Example 9 is formalised as `exampleModel9 : OntoModel 3 Ent9`
+with all four axioms discharged by `decide`; the non-uniqueness payoff (two
+distinct ultimate entities) and `J` of both are checked. This motivates §6.

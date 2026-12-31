@@ -128,7 +128,7 @@ Confidence = my planning-read estimate that the phase goes through cleanly.
 |------|---------|---------|-------|--------|
 | 0 | — | Scaffold: `lake` (Mathlib-free), toolchain v4.37.1, `git init` + first commit, public `RaggedR/vedanta`, `README`, `FAITHFULNESS.md`, decisions recorded (§9). | 95% | ☑ 2027-01-01 |
 | 1 | §3 | `ℛ_n`, `ρ`, `Eᵢ` (Def 1–3), monotonicity (Prop 1), reality sets `𝒳ᵢ` (Def 4), nestedness (Prop 2), **rank ⇄ nested-sets bijection (Thm 1)**; Example 6–8 model. | 90% | ☑ 2027-01-01 |
-| 2 | §4 | Dependence `D` (Def 5); **Axioms 1–4**; existence of ultimate reality (Thm 2); independence ≡ ultimate reality (Thm 3); Example 9 (existence ⇏ uniqueness, as a `#eval`/example). | 85% | ☐ |
+| 2 | §4 | Dependence `D` (Def 5); **Axioms 1–4**; Prop 3 (strict partial order); existence of ultimate reality (Thm 2) + ultimate ground (Cor 2) via one `climb` engine; independence ≡ ultimate reality (Thm 3); Cor 3; Example 9. | 85% | ☑ 2027-01-01 |
 | 3 | §5.1–5.4 | Epistemic states & **attributed** ranks `ρ̂`; ontological error / ignorance; object **Language** (syntax as an `inductive`, two-valued semantics, actual vs attributed truth). | 75% | ☐ |
 | 4 | §5.5–5.7 | Possible ontologies; epistemic possibility sets; **two modes of cognition**; **knowledge operator K**; factivity, inclusion/consistency (Thms/Props of §5.7). | 70% | ☐ |
 | 5 | §6 | Empirical individual vs true Self; limiting qualifications (upādhi); indiscernibility→identity; **uniqueness of Brahman (Thm 7)**; **Ātman = Brahman (Thm 8)**; non-duality nec&suff (Thm 9); Example 16. | 80% | ☐ |
