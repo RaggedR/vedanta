@@ -2,6 +2,7 @@ import Vedanta.Ontology.Ranks
 import Vedanta.Ontology.Dependence
 import Vedanta.Epistemic.Language
 import Vedanta.Epistemic.Cognition
+import Vedanta.NonDuality.Identity
 
 /-!
 # Vedānta-in-Lean — root module
@@ -24,5 +25,8 @@ Build status by phase:
   Phase 2  §4 Dependence       ✓  Vedanta.Ontology.Dependence
   Phase 3  §5.1–5.4 Language   ✓  Vedanta.Epistemic.Language
   Phase 4  §5.5–5.7 Cognition  ✓  Vedanta.Epistemic.Cognition
-  Phase 5  §6 Identity         ☐  Vedanta.NonDuality.Identity
+  Phase 5  §6 Identity         ✓  Vedanta.NonDuality.Identity   ← SUMMIT (Ātman = Brahman)
+
+Scope (§3–§6) complete: `lake build` green, zero warnings, sorry-free, across all
+five section modules. §7–§9 are deferred (see implementation-plan.md §9.4).
 -/

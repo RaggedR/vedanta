@@ -178,3 +178,44 @@ laws, each a one-liner from the `∀`-definition of `K`. `ρ̂` (Phase 3) and `�
 (Phase 4) are alternative representations of belief; Prop 6 is the bridge, stated
 here in `𝒫`-terms (certainty = all possible ontologies agree) so no `ρ̂`/`𝒫`
 compatibility axiom is needed.
+
+---
+
+## Phase 5 — §6 Non-Duality, the summit (`Vedanta/NonDuality/Identity.lean`)
+
+Carrier: `SelfModel` = `OntoModel` + empirical individuals `Emp` (`𝒜`) + true-Self
+function `alpha` (`α`). The limiting qualifications `L` and **Axioms 7–9** are
+*theorem parameters*, not fields (F5.1).
+
+- **F5.1 `L` and Axioms 7–9 as hypotheses, not structure fields.** The `SelfModel`
+  bundles only §6.1's additions; `L : 𝒳 → 𝒬 → Prop` and `Ax7/Ax8/Ax9` (defs on
+  `SelfModel`) are passed to each theorem. This is minimal *and* lets Theorem 9
+  quantify over `L` — the whole point of the characterisation — with no second
+  structure and no proof duplication (the core lemmas `indiscernible_unique` /
+  `top_unique` / `alpha_eq_top` are shared by Thm 7, 8 and both directions of 9).
+- **F5.2 `L(x) = ∅`** is `Unlimited L x := ∀ q, ¬ L x q`; `L(x) ∪ L(y) ≠ ∅` is
+  `∃ q, L x q ∨ L y q` (sets as predicates, F1.2).
+- **F5.3 Axiom 7 in Eq-89 form** `ρ(x) = n ⟹ Unlimited L x` (equivalent to the
+  `J(x) ⟹ …` form by Theorem 3 / `J_iff_top`; the paper uses Eq 89).
+- **F5.4 `𝒳₁`** carried as `0 < ρ(x)` premises, not a subtype.
+- **F5.5 Example 16** (two valid `α`s without the axioms — motivating their
+  necessity) not formalised; the positive content (Axioms ⟹ identity) is.
+- **F5.6 `∃!` is not bare-core notation** — unfolded to
+  `∃ b, P b ∧ ∀ b', P b' → b' = b`. `by_contra` likewise absent (Phase 2);
+  `indiscernible_unique` uses `Classical.em` for the identity-of-indiscernibles.
+
+**The crown jewels, as rendered** (verified signatures):
+- `brahman_unique` — **Theorem 7**: `Ax9 → Ax7 → ∃ b, ρ(b)=n ∧ ∀ b', ρ(b')=n → b'=b`.
+  Brahman is the unique ultimate reality.
+- `atman_eq_brahman` — **Theorem 8**: `Ax7 → Ax8 → Ax9 → ∃ b, ρ(b)=n ∧ ∀ a, Emp a → α(a)=b`.
+  **Ātman = Brahman**: every individual's true Self is the one Brahman.
+- `nonDual_iff` — **Theorem 9**: `NonDual ↔ ∃ L, Ax7 L ∧ Ax8 L ∧ Ax9 L` (given a
+  qualification `q₀`). The *upādhi* axioms exactly characterise non-duality;
+  the `⟹` direction constructs `L` (Eq 105, `L x := x ≠ b`).
+- plus Cor 5 (`indep_iff_brahman`), Cor 6 (`dep_brahman_iff`), Cor 7
+  (`true_selves_equal`), Cor 8 (`dep_own_self`: `α(a)=b` yet `ρ(a)<ρ(α(a))=n` —
+  the individual is not Brahman, their Self is).
+
+Every theorem's hypotheses are in exact correspondence with the paper's axioms in
+force (plan §4): the kernel confirms Theorems 7–9 follow from Axioms 1–9 and
+nothing more.
