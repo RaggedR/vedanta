@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amssymb,amsmath}
+\usepackage{fontspec}
+\setmonofont{JuliaMono}[Scale=0.80]
+\usepackage{fvextra}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=kw,urlcolor=kw}
+
+\definecolor{kw}{RGB}{20,60,140}
+\definecolor{cmt}{RGB}{110,110,110}
+\definecolor{rule}{RGB}{200,200,200}
+\definecolor{vd}{RGB}{120,40,40}
+
+% fancyvrb/fvextra renders the unicode-heavy Lean code faithfully -- `listings`
+% reorders `(` before a non-ASCII glyph under XeTeX/HarfBuzz (e.g. `(φ` -> `φ(`),
+% so it cannot be used here. The trade-off is no syntax colouring.
+\fvset{fontsize=\footnotesize,xleftmargin=1.2em,breaklines=true,breakanywhere=true,
+  breaksymbolleft={},breakindent=4ex}
+\newcommand{\vdlisting}[1]{\medskip\VerbatimInput{#1}\medskip}
+
+% A Vedānta-translation block: Lean claim (roman) then the philosophical reading.
+\newcommand{\vtrans}[2]{%
+  \par\smallskip\noindent\textbf{#1}\ \ {\color{vd}\itshape #2}\par}
+
+\title{\textbf{Advaita Vedānta as an Epistemic Logic, in Lean 4}\\[3pt]
+  \large Definitions, Theorems, Lemmas --- and their reading in Vedānta}
+\author{\texttt{RaggedR/vedanta} \ ($\S$3--$\S$9, Mathlib-free, \texttt{sorry}-free)}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+{\color{rule}\hrule}
+\vspace{1em}
+
+\noindent
+This is the proof-stripped \emph{interface} of the \texttt{Vedanta} library: every
+definition as a signature, every theorem as a \emph{statement} only, then --- the point of
+this document --- a \textbf{translation} of what each type signature \emph{claims}, in the
+language of Advaita Vedānta. The library formalises Benyamin Ghojogh, \emph{``An Epistemic
+Logic of Reality, Illusion, and Self-Knowledge Inspired by Advaita Vedānta in Hindu
+Philosophy''} (arXiv 2612.47808), $\S$3--$\S$9, in \textbf{Lean 4 core} --- no Mathlib.
+
+\smallskip\noindent
+\textbf{What this is.} A finite ontological \emph{rank} $\rho : X \to \{0,\dots,n\}$ (rank $0$
+= absolute non-existence \emph{asat}, rank $n$ = ultimate reality \emph{p\=aram\=arthika}), a
+\emph{dependence} relation, four axioms, and a small \emph{epistemic logic} with two modes of
+cognition (conceptual acceptance vs.\ direct realization). From these the kernel confirms: the
+unique ontologically-independent \textbf{Brahman}; the identity \textbf{\=Atman\,=\,Brahman};
+a mathematical \textbf{M\=ay\=a} and \textbf{Mok\d{s}a}; and the capstone --- a formal
+\textbf{neti-neti}: the self-identity is \emph{inexpressible} in the ontological language, so
+complete structural knowledge of reality can be insufficient for self-realization.
+
+\smallskip\noindent
+\textbf{Status.} All eight section modules build green, zero warnings, \texttt{sorry}-free.
+The strongest axiom used anywhere is the classical trio
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); several headline results
+--- including the inexpressibility Theorem~16 and the stability Theorems~12--13 --- use far
+less (\texttt{propext} alone, or no axioms at all).
+
+\smallskip\noindent
+\textbf{A note on notation.} In the Lean source the carrier types are the script letters
+$\mathcal{X}$ (entities), $\mathcal{A}$ (empirical individuals), $\mathcal{S}$ (epistemic
+states), $\mathcal{Q}$ (limiting qualifications). They are printed here as \texttt{X}, and
+\texttt{A}/\texttt{S}/\texttt{Q}, for typographic reasons; everything else is verbatim.
+
+\smallskip\noindent
+\textbf{Organisation.} Five parts. \textbf{I.~Types} recalls the Lean-core constructs used.
+\textbf{II.~Definitions} gives the ontology, the two object languages, cognition, and the
+expressibility layer. \textbf{III.~Theorems} and \textbf{IV.~Lemmas} state the results.
+\textbf{V.~Reading in Vedānta} translates each theorem's type signature into the philosophy.
+
+\vspace{0.5em}
+{\color{rule}\hrule}
+
+\section*{I.\quad Types}
+\noindent
+The development is \textbf{Mathlib-free}: it builds its own ontology, languages, cognition and
+expressibility from scratch. The only Lean~4 core constructs it leans on are recalled here.
+\vdlisting{vd-types.lean}
+
+\section*{II.\quad Definitions}
+\noindent
+In strict dependency order. $\S$3 the rank hierarchy; $\S$4 dependence and the four axioms;
+$\S$5 the epistemic layer, the object language $\mathcal{L}_\rho$, then possible ontologies,
+the extended language $\mathcal{L}_{\rho,D}$ and the knowledge operator $K$; $\S$6 the
+self-model and the three \emph{up\=adhi} axioms; $\S$7 the extended ontology
+$\omega=(f,d,h)$, the language $\mathcal{L}_{\rho,D,\alpha}$, and M\=ay\=a/liberation; $\S$8
+epistemic states as possibility-set predicates, and revision; $\S$9 the embedding, exact-rank
+formula, and expressibility/indistinguishability.
+\vdlisting{vd-defs.lean}
+
+\section*{III.\quad Theorems}
+\noindent
+The headline results, $\S$3 $\to$ $\S$9. Brahman exists (Thm~2) and is unique (Thm~7);
+\=Atman\,=\,Brahman (Thm~8); M\=ay\=a is concealment (Thm~10) and liberation its removal
+(Thm~11); liberation, once attained, is stable (Thm~13) and attainable iff the evidence
+covers the obstructions (Thm~14--15); and the jewel --- the self-identity is inexpressible in
+the structure-language (Thm~16), so complete ontological knowledge is insufficient for
+liberation (Thm~18, Cor~14).
+\vdlisting{vd-thms.lean}
+
+\section*{IV.\quad Lemmas}
+\noindent
+The supporting machinery: the correspondence cut and the dependence-climb ($\S$3--4); the
+language congruence ($\S$5); the identity-of-indiscernibles engine ($\S$6); the
+finite-conjunction unfoldings that collapse $J$, $U_b$, $U_{a,b}$ to predicates ($\S$7); the
+monotone shrinking of $\mathcal{P}_1$ under revision ($\S$8); and the reduct lemma that makes
+the inexpressibility almost a typing fact ($\S$9).
+\vdlisting{vd-lemmas.lean}
+
+\vspace{0.5em}
+{\color{rule}\hrule}
+\section*{V.\quad Reading in Vedānta}
+\noindent
+Each entry states, in words, what the theorem's Lean type \emph{claims}, then
+({\color{vd}\itshape in colour}) its reading in Advaita Ved\=anta. The translation is of the
+\emph{type signature} --- the claim the kernel verified --- not of the proof.
+
+\subsection*{The ontology ($\S$3--$\S$4)}
+
+\vtrans{Theorem 1 (\texttt{rankFamilyCorr}) --- rank functions and nested reality-set
+sequences are the same data (a bijection \texttt{Corr (RankFun n X) (NestedFam n X)}).}{To
+grade each thing by how real it is --- $0$ the utterly unreal, $n$ Brahman --- is one and the
+same act as drawing the nested tiers of reality $X_n \subseteq \dots \subseteq X_0 = X$. The
+ladder of ranks and the hierarchy of being are not two facts but one: a single
+\emph{sat}-structure, written two ways.}
+
+\vtrans{Theorem 2 (\texttt{exists\_top}) --- \texttt{$\exists$ b, rank b = n}.}{Ultimate
+reality exists. From any conditioned appearance of positive rank, the ascent through its
+grounds terminates: there \emph{is} something of the highest reality. Brahman is not a
+postulate here but a consequence --- the climb has a top.}
+
+\vtrans{Theorem 3 (\texttt{J\_iff\_top}) --- \texttt{J x $\leftrightarrow$ rank x =
+n}.}{To depend on nothing --- to be ontologically independent --- is exactly to be of the
+highest reality. Only the unconditioned stands on its own (\emph{svatantra}); everything else
+leans on a ground. Independence and ultimacy are the same property.}
+
+\vtrans{Theorem 5 (\texttt{rank\_agree\_iff\_truth\_agree}) --- ranks match on every entity
+$\leftrightarrow$ truth-values match on every formula.}{An individual's grasp of \emph{what is
+how real} is correct exactly when their judgement of \emph{every statement's truth} is
+correct. Right seeing of being and right saying in the language are one correctness; ignorance
+(\emph{avidy\=a}) in the ranks is the very thing that shows up as error in speech.}
+
+\subsection*{The Self ($\S$6)}
+
+\vtrans{Theorem 7 (\texttt{brahman\_unique}) --- \texttt{$\exists$ b, rank b = n $\wedge$
+$\forall$ b', rank b' = n $\to$ b' = b}.}{There is exactly one thing of ultimate rank. Brahman
+is not merely existent but \emph{one without a second} (\emph{advaya}) --- uniqueness earned
+from the up\=adhi axioms: two unlimited things cannot be distinct.}
+
+\vtrans{Theorem 8 (\texttt{atman\_eq\_brahman}) --- \texttt{$\exists$ b, rank b = n $\wedge$
+$\forall$ a, Emp a $\to$ alpha a = b}.}{The true Self (\=atman) of \emph{every} empirical
+individual (\emph{j\=\i va}) is that one Brahman. \textbf{Tat tvam asi} --- ``that thou art.''
+The innermost self of each being is identically the unconditioned, and the true-Self function
+$\alpha$ is constant with value Brahman --- whether or not the being has realized it.}
+
+\vtrans{Theorem 9 (\texttt{nonDual\_iff}) --- \texttt{NonDual $\leftrightarrow$ $\exists$ L,
+Ax7 L $\wedge$ Ax8 L $\wedge$ Ax9 L}.}{A world is non-dual (one independent reality, every
+Self identical to it) exactly when there is a system of limiting adjuncts (\emph{up\=adhi})
+obeying the three axioms. Non-duality and the up\=adhi account of individuation are
+equivalent descriptions of the same world: plurality is limitation, and nothing more.}
+
+\subsection*{Illusion and liberation ($\S$7)}
+
+\vtrans{Theorem 10 (\texttt{maya\_iff\_concealment}) --- \texttt{Maya s a b $\leftrightarrow$
+MC s a b}.}{M\=ay\=a \emph{is} concealment. To be under illusion is precisely to have \emph{not
+directly realized} $U_{a,b}$ --- that Brahman is the sole independent reality and is one's own
+Self. Projection (seeing the dependent as independent) and false self-identification are only
+the forms concealment takes; strip them and what remains is the one veil, \=avara\d{n}a.}
+
+\vtrans{Theorem 11 (\texttt{lib\_iff\_realization}) --- \texttt{Lib s a b $\leftrightarrow$ NR
+s a b}.}{Liberation (\emph{mok\d{s}a}) \emph{is} the direct realization of that same truth. One
+is free exactly when one has \emph{realized} the identity that already held. Liberation adds no
+new fact to reality and makes no one into Brahman; it removes ignorance of what was always the
+case. \emph{U}$_{a,b}$ was true in reality all along (Eq 114).}
+
+\subsection*{The path ($\S$8)}
+
+\vtrans{Theorems 12--13 (\texttt{knows\_revise}, \texttt{lib\_stable}) --- knowledge in mode 1
+is preserved by any revision; so is liberation. (No axioms.)}{What is known by direct
+realization is never lost to further learning. Once liberated, always liberated: subsequent
+evidence (\emph{sublation}, \emph{b\=adha}) can correct error but cannot un-realize the
+realized. Notably the Lean proof needs \emph{no} truthfulness hypothesis and \emph{no} logical
+axioms at all --- the irreversibility of mok\d{s}a is constructive: realization only ever
+\emph{narrows} the field of what one holds possible.}
+
+\vtrans{Theorem 14 (\texttt{attainable\_iff}) --- liberation is reachable $\leftrightarrow$
+every obstruction is ruled out by some available true proposition.}{Liberation is attainable
+from a state exactly when, for every false possibility standing between the individual and the
+truth, there is an available true teaching that eliminates it. One cannot be freed of an
+error no evidence can touch.}
+
+\vtrans{Theorem 15 (\texttt{minLib\_iff\_minCover}) --- fewest revisions = minimum set
+cover.}{The \emph{smallest number} of acts of sublation sufficient for liberation is a minimum
+set cover of the obstructions: the most efficient path to mok\d{s}a is a combinatorial optimum
+over the available truths --- a single well-chosen teaching may dispel many illusions at once.}
+
+\subsection*{The jewel: inexpressibility ($\S$9)}
+
+\vtrans{Theorem 16 (\texttt{not\_expressible\_self}) --- \texttt{$\neg$ Expressible (salf a
+b)}: no formula of the structure-language $\mathcal{L}_{\rho,D}$ has the truth-value of
+``$\alpha(a)=b$'' in every possible world.}{\textbf{Neti, neti} --- ``not this, not that.''
+The identity \=atman\,=\,Brahman \emph{cannot be said} in the language of ontological structure
+alone: no statement about ranks and dependences can fix who your Self is. Two worlds identical
+in all structure but differing in the Self are indistinguishable to that language. The Self is
+the knower, never an object among the known; the language that describes being cannot name the
+one for whom there is being. (In Lean this is almost a \emph{typing} fact: the structural
+valuation takes an ontology \emph{without} a Self-component, so it provably cannot see it ---
+and the theorem needs only \texttt{propext}.)}
+
+\vtrans{Theorem 17 (\texttt{indist\_iff}) --- \texttt{Indist $\omega_1$ $\omega_2$
+$\leftrightarrow$ f$_1$ = f$_2$ $\wedge$ d$_1$ = d$_2$}.}{Two possible worlds are
+indistinguishable by the structure-language exactly when they share the same ranks and the
+same dependences. All that such language can ever pin down is the architecture of being --- and
+the Self is invisible to it.}
+
+\vtrans{Theorem 18 / Corollary 14 (\texttt{no\_lib\_by\_structure},
+\texttt{complete\_knowledge\_insufficient}) --- with a wrong-Self look-alike present, no
+$\mathcal{L}_{\rho,D}$-revision liberates; one can know every true structural proposition and
+still be unliberated.}{You may know the \emph{entire map of being} --- every thing's exact
+rank, every dependence, that Brahman is the unique independent --- and still not be liberated.
+Complete objective knowledge is insufficient for self-realization, because the knower is not
+found among the known. The look-alike world (same structure, wrong Self) is indistinguishable
+from reality to all structural teaching, and so survives every such revision: scholarship is
+not mok\d{s}a.}
+
+\vtrans{Theorem 20 (\texttt{uab\_iff\_ub\_ha}) --- \texttt{$U_{a,b}$ $\equiv$ $U_b$ $\wedge$
+$H_a$}.}{Knowing ``my Self is Brahman'' is equivalent to knowing two things that never name
+the Self outright: ``Brahman is the one independent reality'' ($U_b$) and ``my Self is
+\emph{some} independent entity'' ($H_a$). This is the \emph{via negativa} made exact --- you
+reach the Self not by saying what it is, but by knowing its property (independence) together
+with the uniqueness of the summit. What cannot be said (Thm 16) can still be \emph{realized},
+by cornering it between a property and a uniqueness.}
+
+\vspace{1em}
+{\color{rule}\hrule}
+\vspace{0.4em}
+\noindent\small From four axioms about ontological rank and three about limiting
+qualifications, the Lean kernel confirms the whole arc of Advaita Ved\=anta as Ghojogh
+axiomatised it: \emph{tat tvam asi} --- and why knowing it is not the same as saying it.
+
+\end{document}
