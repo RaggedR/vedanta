@@ -336,3 +336,58 @@ with its sets) and bridges to §7's `MayaModel.Lib` via `ofMaya` / `lib_bridge`.
 - `liberates_iff_covers` / `minLib_iff_minCover` — **Theorem 15** (Eq 153): min
   revisions = min set cover.
 - `lib_bridge` — grounds state-level `Knows (Uₐ,ᵦ)` in §7's `MayaModel.Lib s a b`.
+
+---
+
+## Phase 8 — §9 Inexpressibility, THE JEWEL (`Vedanta/Expressiveness/Inexpressible.lean`)
+
+The capstone: the restricted language `ℒ_{ρ,D}` expresses all *structure* but
+**cannot express the identity of the true Self** (Thm 16, the formal *neti-neti*),
+so complete ontological knowledge is insufficient for liberation (Thm 18 / Cor 14).
+
+- **F8.1 Two languages, one reduct.** `ℒ_{ρ,D}` = §5's `Epistemic.Formula`/`valu`;
+  `ℒ_{ρ,D,α}` = §7's `EFormula`/`evalu`. The restricted language is interpreted on
+  an extended ontology via `embed : Formula ↪ EFormula` and the **reduct lemma**
+  `evalu_embed : evalu ω (embed φ) ↔ valu ω.toOnto φ` (structural induction — the
+  paper's Lemma 1 machinery). *The invariance is almost a typing fact*: `valu`
+  takes an `Onto`, which has no Self-component, so the restricted valuation
+  provably factors through `ω.toOnto` and cannot see `h`.
+- **F8.2 Expressibility / indistinguishability** (Defs 40/41) are `Expressible` and
+  `Indist`, both quantifying over `ω : EOnto n 𝒳` (the class `Ω`).
+- **F8.3 Exact-rank formula `Rf`** (Eq 155) — `if`-based, proved for *all* `i`
+  (`valu_Rf`); recovers `f` in Thm 17's `⇒` direction.
+- **F8.4 Thm 16 witnesses** are constant Self-functions `⟨o, fun _ => b⟩`,
+  `⟨o, fun _ => a⟩` sharing a base `o : Onto` — `toOnto` equal by `rfl`, no
+  `DecidableEq`. `a ≠ b` from `a` empirical (`ρ(a) < n`), `ρ(b) = n`.
+- **F8.5 Thm 18 / Cor 14 are CONSTRUCTED** (not scoped). Unlike the §7 witness
+  models (F6.5), these need only a bare `EpiState` (two predicates) with the
+  obstruction `ω' = ⟨ω_*.toOnto, fun _ => a⟩`, not a full `MayaModel` with
+  possibility axioms. So the intro's question — *can complete ontological knowledge
+  suffice?* — gets a fully realised negative answer.
+- **F8.6 Scope cut — Thm 19 / Cor 15** (attainability via distinguishability over
+  an arbitrary negation-closed language `L`). These generalise Theorem 14 (§8) with
+  extra language-abstraction plumbing (a sublanguage predicate, `E_L`, closure
+  under `¬`). The *load-bearing instance* — `ℒ_{ρ,D}` is too weak — is Thm 18,
+  proved here. The generalisation is bounded; noted, not built. §9.6 (Thm 20 /
+  Cor 16 / 17) IS built.
+
+**The results, as rendered** (verified signatures, all `sorry`-free):
+- `evalu_embed` — the reduct / Lemma 1 engine.
+- `invariance` — **Lemma 1** (Eq 157): same structure ⟹ same `ℒ_{ρ,D}` truth values.
+- `not_expressible_self` — **Theorem 16** (Eq 158): `α(a)=b` not expressible in
+  `ℒ_{ρ,D}`. The formal *neti-neti*. (**`propext` only** — essentially constructive.)
+- `exists_inexpressible` — **Corollary 13**: `ℒ_{ρ,D,α}` strictly more expressive.
+- `indist_iff` — **Theorem 17** (Eq 160): `ℒ_{ρ,D}`-indistinguishable ⟺ equal
+  rank & dependence.
+- `no_lib_by_structure` — **Theorem 18** (Eq 163): no structural revision liberates
+  past a wrong-Self look-alike. (**`propext` only**.)
+- `complete_knowledge_insufficient` — **Corollary 14**: complete ontological
+  knowledge ∧ still under Māyā. The intro's question, answered negatively.
+- `uab_iff_ub_ha` — **Theorem 20** (Eq 171): `Uₐ,ᵦ ≡ Uᵦ ∧ Hₐ`. With `Haf` (Eq 170,
+  a De-Morgan disjunction). Underwrites Cor 16/17: you reach the Self by knowing its
+  *independence* + the *uniqueness* of Brahman, never by naming it — the via negativa.
+
+**§3–§9 COMPLETE.** Eight phases, one handover chain, Lean kernel as auditor. From
+the axioms: Brahman exists and is unique, Ātman = Brahman, Māyā is concealment,
+liberation is stable and attainable — and the identity at the heart of it all is
+*inexpressible in the language of structure alone*. *Neti, neti.*

@@ -5,6 +5,7 @@ import Vedanta.Epistemic.Cognition
 import Vedanta.NonDuality.Identity
 import Vedanta.Maya.Liberation
 import Vedanta.Revision.Stability
+import Vedanta.Expressiveness.Inexpressible
 
 /-!
 # Vedānta-in-Lean — root module
@@ -31,8 +32,10 @@ Build status by phase:
   Phase 5  §6 Identity         ✓  Vedanta.NonDuality.Identity   ← SUMMIT (Ātman = Brahman)
   Phase 6  §7 Māyā/Liberation  ✓  Vedanta.Maya.Liberation
   Phase 7  §8 Revision         ✓  Vedanta.Revision.Stability
-  Phase 8  §9 Inexpressibility ☐  (the jewel — next)
+  Phase 8  §9 Inexpressibility ✓  Vedanta.Expressiveness.Inexpressible ← THE JEWEL (neti-neti)
 
-`lake build` green, zero warnings, sorry-free, Mathlib-free, across all seven
-landed section modules. §9 (inexpressibility, the capstone) remains.
+**§3–§9 COMPLETE.** `lake build` green, zero warnings, sorry-free, Mathlib-free,
+across all eight section modules. From the axioms: Brahman is unique, Ātman =
+Brahman, Māyā is concealment, liberation is stable and attainable — and the
+self-identity is *inexpressible in the language of structure alone* (Thm 16).
 -/

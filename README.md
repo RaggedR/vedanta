@@ -29,26 +29,31 @@ really follow — the paper's own stated goal.
 Built as a handover chain, one section per phase, each ending `sorry`-free and
 committed. Status lives in the phase table in the plan.
 
-## Status — summit passed (§3–§7); climbing to the jewel (§8–§9)
+## Status — COMPLETE (§3–§9), the jewel reached
 
-All six landed section modules build green, zero warnings, **`sorry`-free**, and
+All eight section modules build green, zero warnings, **`sorry`-free**, and
 **Mathlib-free** (Lean core only). The summit — a formal **Ātman = Brahman**
-(`SelfModel.atman_eq_brahman`) — was reached; the chain then reopened toward the
-paper's jewel, the formal **neti-neti** of §9. From four axioms on ontological
-rank plus three *upādhi* axioms, the kernel confirms: ultimate reality (Brahman)
-exists and is unique, the true Self of every empirical individual is that one
-Brahman, and **Māyā is exactly concealment — liberation is realising an identity
-that already holds**.
+(`SelfModel.atman_eq_brahman`) — was reached at §6; the chain then climbed to the
+paper's jewel, the formal **neti-neti** of §9. From four axioms on ontological rank
+plus three *upādhi* axioms, the kernel confirms: ultimate reality (Brahman) exists
+and is unique, the true Self of every empirical individual is that one Brahman,
+**Māyā is exactly concealment, liberation is stable and attainable — and the
+identity `Ātman = Brahman` is inexpressible in the language of ontological
+structure alone** (Thm 16, the formal *neti-neti*).
 
 ```
-Vedanta/Ontology/Ranks.lean        §3  Thm 1  rank ⇄ nested reality-sets
-Vedanta/Ontology/Dependence.lean   §4  Thm 2  Brahman exists;  Thm 3  independence = ultimacy
-Vedanta/Epistemic/Language.lean    §5.1–5.4  Thm 5  ontological ⟺ logical correctness
-Vedanta/Epistemic/Cognition.lean   §5.5–5.7  K operator;  Prop 6/7/8
-Vedanta/NonDuality/Identity.lean   §6  Thm 7 uniqueness · Thm 8 Ātman = Brahman · Thm 9
-Vedanta/Maya/Liberation.lean       §7  Thm 10 Māyā = concealment · Thm 11 liberation · Prop 11
-Vedanta/Revision/Stability.lean    §8  Thm 12 preservation · Thm 13 stability · Thm 14/15 attainability
+Vedanta/Ontology/Ranks.lean           §3  Thm 1  rank ⇄ nested reality-sets
+Vedanta/Ontology/Dependence.lean      §4  Thm 2  Brahman exists;  Thm 3  independence = ultimacy
+Vedanta/Epistemic/Language.lean       §5.1–5.4  Thm 5  ontological ⟺ logical correctness
+Vedanta/Epistemic/Cognition.lean      §5.5–5.7  K operator;  Prop 6/7/8
+Vedanta/NonDuality/Identity.lean      §6  Thm 7 uniqueness · Thm 8 Ātman = Brahman · Thm 9
+Vedanta/Maya/Liberation.lean          §7  Thm 10 Māyā = concealment · Thm 11 liberation · Prop 11
+Vedanta/Revision/Stability.lean       §8  Thm 12 preservation · Thm 13 stability · Thm 14/15 attainability
+Vedanta/Expressiveness/Inexpressible.lean §9  Thm 16 INEXPRESSIBILITY (neti-neti) · Thm 17/18 · Cor 14 · Thm 20
 ```
 
-`§9` (inexpressibility — the capstone, the formal *neti-neti*) remains; the baton
-is in `handover/phase-7.md`.
+The formal *neti-neti* (`not_expressible_self`) depends on `propext` alone — the
+inexpressibility is essentially the *typing* fact that the structure-valuation
+cannot see the Self. Remaining deliberate scope cuts are logged in
+`FAITHFULNESS.md` (F6.5 §7 witness models; F8.6 Thm 19/Cor 15 generalisation; plus
+Thm 4 / Thm 6-necessity from §5). The full journey is in `handover/phase-8.md`.
