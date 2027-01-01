@@ -16,8 +16,15 @@ The mathematics is elementary (set theory, relations, propositional logic), whic
 makes Lean an honest **auditor**: it pins every axiom and confirms the theorems
 really follow — the paper's own stated goal.
 
+📄 **[Definitions, Theorems, and their reading in Vedānta (PDF)](docs/vedanta-definitions-theorems.pdf)**
+— the proof-stripped interface (§3–§9): every definition and theorem statement,
+followed by a translation of what each type signature *claims* in the language of
+Advaita Vedānta.
+
 ## Start here
 
+- **[Definitions–Theorems PDF](docs/vedanta-definitions-theorems.pdf)** — the
+  human-readable tour of the whole library (source: [`docs/`](docs/)).
 - **[`implementation-plan.md`](implementation-plan.md)** — the build plan and
   handover contract. **Every instance reads this first.**
 - `ghojogh-...-2612.47808.pdf` — the source paper.
