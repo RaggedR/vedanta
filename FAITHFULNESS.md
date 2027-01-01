@@ -282,3 +282,57 @@ the standard classical trio, matching §6):
   conceptual acceptance `K(Uₐ,ᵦ;0)`.
 - `eq114_actual` — **Eq 114**: in reality `Uₐ,ᵦ` is true for every empirical
   individual (the only §7 result using Ax7–9, via Thm 7/8).
+
+---
+
+## Phase 7 — §8 Revision & Attainability (`Vedanta/Revision/Stability.lean`)
+
+Carrier: `EpiState` = the pair of possibility-set predicates `(P0, P1)` — the
+paper's `(𝒫₀(s), 𝒫₁(s))`. §8 works at this level (the paper identifies a state
+with its sets) and bridges to §7's `MayaModel.Lib` via `ofMaya` / `lib_bridge`.
+
+- **F7.1 A state is its possibility sets.** `EpiState (P0 P1 : EOnto n 𝒳 → Prop)`;
+  `Valid` records the epistemic axioms (∅≠𝒫₀⊆𝒫₁, ω\_\* ∈ 𝒫₁). Sidesteps positing a
+  closure operation on an abstract state space `𝒮`; faithful because the paper's
+  whole §8 is phrased in terms of `𝒫₀(s)`, `𝒫₁(s)`.
+- **F7.2 Revision (Def 37) is a total operation `revise`.** `𝒫₁ ↦ 𝒫₁ ∩ T(φ)`
+  (Eq 135); `𝒫₀` follows the paper's two cases written *`if`-free* as a disjunction
+  — `(𝒫₀∩T(φ)) ∨ ((𝒫₀∩T(φ)=∅) ∧ 𝒫₁∩T(φ))` — so bare core needs no
+  `Decidable (∃ ω, …)`. Equivalent to Def 37 by `Classical.em` on the emptiness test.
+- **F7.3 Knowledge is a superset predicate.** `Knows e φ := ∀ ω, e.P1 ω → v_ω(φ)`
+  (= `𝒫₁ ⊆ T(φ)`). It is both `K(·;1)` and, at `φ = Uₐ,ᵦ`, *liberation* (Eq 149 /
+  Thm 11). Thm 12/13 and Cor 11 are proved for arbitrary `φ`; liberation is the
+  instance, so **Thm 13 is literally Thm 12 at `Uₐ,ᵦ`** (`lib_stable` = `knows_revise`).
+- **F7.4 FINDING (strength divergence) — stability needs no truthfulness.** The
+  paper states Thm 13 (Eq 142) for a *truthful* revision, but neither proof uses
+  `v_ω\_\*(φ)=1`: shrinking `𝒫₁` preserves any knowledge. The audit confirms it —
+  `knows_revise` and `lib_stable` depend on **no axioms at all** (fully
+  constructive). Truthfulness is used *only* by `revise_valid` (Prop 13), to keep
+  `ω\_\*∈𝒫₁`. So liberation is stable under *any* revision; the paper's hypothesis
+  is stronger than the theorem needs.
+- **F7.5 `B(s₀,a)` finiteness as an explicit list.** §8.4's "Ω is finite" becomes
+  `Blist : List (EOnto n 𝒳)` enumerating the obstructions `B = {ω∈𝒫₁ | v_ω(Uₐ,ᵦ)=0}`
+  (hypothesis `hB`), mirroring F6.1. Thm 14's `⇐` picks one evidence proposition
+  per element of `Blist` via `Classical.choose` over `Blist.attach`.
+- **F7.6 VERDICT — Thm 15 is "cute, not deep"** (the risk register's open question).
+  The minimum-set-cover reading is a *restatement*: `liberates_iff_covers` proves
+  "revising by `φs` liberates ⟺ `{C_φ:φ∈φs}` covers `B`", immediate from
+  `reviseList_P1`. The min-equality `minLib_iff_minCover` then follows purely
+  because the two predicates coincide pointwise — no optimisation content. The
+  set-cover *structure* is the shape of the covering condition, not forced by
+  deeper mathematics. (List length vs set cardinality: a repeated proposition
+  eliminates nothing extra, captured by `Covers` ignoring multiplicity.)
+
+**The results, as rendered** (verified signatures, all `sorry`-free):
+- `knows_revise` — **Theorem 12** (Eq 139): `Knows ψ → Knows (revise φ) ψ`;
+  `knows_revise_self` (Eq 140). *No axioms.*
+- `lib_stable` — **Theorem 13** (Eq 142): liberation preserved by any revision.
+  *No axioms.* `lib_irreversible` — **Corollary 11** (Eq 144), over sequences.
+- `revise_valid` — **Proposition 13** (Eqs 137–138): truthful revision preserves
+  the epistemic axioms.
+- `attainable_iff` — **Theorem 14** (Eq 150): liberation attainable ⟺ every
+  obstruction is ruled out by some available true proposition. `attainable_bound`
+  — **Corollary 12** (≤ |B(s₀,a)| revisions).
+- `liberates_iff_covers` / `minLib_iff_minCover` — **Theorem 15** (Eq 153): min
+  revisions = min set cover.
+- `lib_bridge` — grounds state-level `Knows (Uₐ,ᵦ)` in §7's `MayaModel.Lib s a b`.

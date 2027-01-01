@@ -4,6 +4,7 @@ import Vedanta.Epistemic.Language
 import Vedanta.Epistemic.Cognition
 import Vedanta.NonDuality.Identity
 import Vedanta.Maya.Liberation
+import Vedanta.Revision.Stability
 
 /-!
 # Vedānta-in-Lean — root module
@@ -29,9 +30,9 @@ Build status by phase:
   Phase 4  §5.5–5.7 Cognition  ✓  Vedanta.Epistemic.Cognition
   Phase 5  §6 Identity         ✓  Vedanta.NonDuality.Identity   ← SUMMIT (Ātman = Brahman)
   Phase 6  §7 Māyā/Liberation  ✓  Vedanta.Maya.Liberation
-  Phase 7  §8 Revision         ☐  (next)
-  Phase 8  §9 Inexpressibility ☐  (the jewel)
+  Phase 7  §8 Revision         ✓  Vedanta.Revision.Stability
+  Phase 8  §9 Inexpressibility ☐  (the jewel — next)
 
-`lake build` green, zero warnings, sorry-free, Mathlib-free, across all six landed
-section modules. §8–§9 in progress toward the inexpressibility capstone.
+`lake build` green, zero warnings, sorry-free, Mathlib-free, across all seven
+landed section modules. §9 (inexpressibility, the capstone) remains.
 -/

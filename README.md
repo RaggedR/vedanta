@@ -47,7 +47,8 @@ Vedanta/Epistemic/Language.lean    §5.1–5.4  Thm 5  ontological ⟺ logical c
 Vedanta/Epistemic/Cognition.lean   §5.5–5.7  K operator;  Prop 6/7/8
 Vedanta/NonDuality/Identity.lean   §6  Thm 7 uniqueness · Thm 8 Ātman = Brahman · Thm 9
 Vedanta/Maya/Liberation.lean       §7  Thm 10 Māyā = concealment · Thm 11 liberation · Prop 11
+Vedanta/Revision/Stability.lean    §8  Thm 12 preservation · Thm 13 stability · Thm 14/15 attainability
 ```
 
-`§8` (revision & attainability) and `§9` (inexpressibility — the capstone) are in
-progress; the baton is in `handover/phase-6.md`.
+`§9` (inexpressibility — the capstone, the formal *neti-neti*) remains; the baton
+is in `handover/phase-7.md`.
