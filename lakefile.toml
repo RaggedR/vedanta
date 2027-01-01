@@ -5,10 +5,13 @@ defaultTargets = ["Vedanta"]
 
 # SELF-CONTAINED / MATHLIB-FREE (decision, Phase 0 — see implementation-plan.md §9).
 # The paper's mathematics is elementary (finite sets, relations, rank functions,
-# propositional logic). The build scope is §3–§6 (Phases 1–5), which is viable on
-# Lean core alone; the phases that would have wanted Mathlib (§8 set-cover, §9
-# inexpressibility) are out of scope. So there is NO registry dependency: every
-# finite-set / order fact we need is either in Lean core or proved in-tree.
+# propositional logic). The full scope §3–§9 (Phases 1–8) is formalised on Lean
+# core ALONE — NO registry dependency: every finite-set / order fact is in Lean
+# core or proved in-tree. The Phase-0 note predicted §8 (set-cover) and §9
+# (inexpressibility) "would have wanted Mathlib"; that prediction was refuted —
+# both landed Mathlib-free. §8's min-set-cover collapsed to a covering equivalence
+# needing no library (FAITHFULNESS F7.6), and §9's inexpressibility needs only
+# `propext` (F8), because it is carried by the reduct TYPE, not a library lemma.
 [leanOptions]
 pp.unicode.fun = true
 autoImplicit = false
